@@ -12,6 +12,36 @@ sys.path.insert(0,str(RUNTIME))
 
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def restore_frozen_parts(manifest):
+    import gzip, tempfile
+    runtime_pins=json.loads((RUNTIME/'Manifest.json').read_text())['files_sha256']
+    targets={'runtime/Models/S5_KR/autogluon/models/ExtraTreesEntr/model.pkl', 'runtime/Models/S5_KR/autogluon/models/ExtraTreesGini/model.pkl'}
+    recipes=manifest['reconstructed_model_files']
+    if set(recipes)!=targets:raise RuntimeError('Unexpected reconstruction inventory')
+    for n,recipe in sorted(recipes.items()):
+        target=ROOT/n
+        if target.is_symlink() or not target.resolve().is_relative_to(RUNTIME):raise RuntimeError('Unsafe model output')
+        expected=runtime_pins[n.removeprefix('runtime/')]
+        if recipe['sha256']!=expected:raise RuntimeError('Frozen model pin mismatch')
+        if target.is_file() and sha(target)==expected:continue
+        fd,tmp=tempfile.mkstemp(prefix='.restore-',dir=RUNTIME)
+        try:
+            h=hashlib.sha256();total=0
+            with os.fdopen(fd,'wb') as out:
+                for part in recipe['parts']:
+                    if not part.startswith('model_parts/') or part not in manifest['files_sha256']:raise RuntimeError('Unpinned model chunk')
+                    with gzip.open(ROOT/part,'rb') as f:
+                        while block:=f.read(1024*1024):
+                            total+=len(block)
+                            if total>recipe['size']:raise RuntimeError('Model exceeds frozen length')
+                            h.update(block);out.write(block)
+            if total!=recipe['size'] or h.hexdigest()!=expected:raise RuntimeError('Reconstructed model SHA-256 mismatch: '+n)
+            target.parent.mkdir(parents=True,exist_ok=True)
+            os.replace(tmp,target)
+        finally:
+            if os.path.exists(tmp):os.unlink(tmp)
+    print('HBA1C_INIT reconstructed model SHA-256 PASS 2/2',flush=True)
+
 @st.cache_resource(show_spinner=False)
 def load_frozen():
     print("HBA1C_INIT stage=deployment_integrity python="+platform.python_version()+" system="+platform.system()+" arch="+platform.machine(), flush=True)
@@ -23,6 +53,8 @@ def load_frozen():
         if prefix.startswith(b'version https://git-lfs.github.com/spec/v1'):raise RuntimeError('Unresolved Git LFS pointer: '+n)
         if sha(p)!=h:raise RuntimeError('Deployment SHA-256 mismatch: '+n)
     print('HBA1C_INIT stage=deployment_integrity PASS',flush=True)
+    if sys.version_info[:2]!=(3,12):raise RuntimeError('Frozen deployment requires Python 3.12; recreate Streamlit app with Python 3.12')
+    restore_frozen_parts(manifest)
     import run_private as rp
     from kr_engine import METHODS, TOL, band
     print('HBA1C_INIT stage=runtime_integrity_and_versions',flush=True)
