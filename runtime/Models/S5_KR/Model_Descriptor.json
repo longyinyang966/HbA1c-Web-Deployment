@@ -1,0 +1,6 @@
+{
+  "algorithm": "M29",
+  "kind": "autogluon",
+  "prediction_contract": "RAW_PROBABILITY_NO_EXTRA_STAGE17_CALIBRATION",
+  "predictor_path": "autogluon"
+}

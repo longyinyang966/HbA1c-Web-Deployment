@@ -1,0 +1,320 @@
+{
+  "rows": [
+    {
+      "model": "S5_KR",
+      "case": 0,
+      "input": {
+        "I5_age_years": 30,
+        "I5_female": 0,
+        "I5_bmi_kg_m2": 22,
+        "I5_waist_cm": 77,
+        "I5_current_smoker": 0
+      },
+      "batch": 0.01759013719856739,
+      "singleton": 0.017590127885341644,
+      "abs_error": 9.313225746154785e-09,
+      "passed": true
+    },
+    {
+      "model": "S5_KR",
+      "case": 1,
+      "input": {
+        "I5_age_years": 55,
+        "I5_female": 1,
+        "I5_bmi_kg_m2": 27,
+        "I5_waist_cm": 91,
+        "I5_current_smoker": 0
+      },
+      "batch": 0.4440668821334839,
+      "singleton": 0.4440669119358063,
+      "abs_error": 2.9802322387695312e-08,
+      "passed": true
+    },
+    {
+      "model": "S5_KR",
+      "case": 2,
+      "input": {
+        "I5_age_years": 75,
+        "I5_female": 0,
+        "I5_bmi_kg_m2": 31,
+        "I5_waist_cm": 106,
+        "I5_current_smoker": 1
+      },
+      "batch": 0.5895127654075623,
+      "singleton": 0.589512825012207,
+      "abs_error": 5.960464477539063e-08,
+      "passed": true
+    },
+    {
+      "model": "S5_KR",
+      "case": 3,
+      "input": {
+        "I5_age_years": 40,
+        "I5_female": 1,
+        "I5_bmi_kg_m2": 24,
+        "I5_waist_cm": 82,
+        "I5_current_smoker": 1
+      },
+      "batch": 0.1277914196252823,
+      "singleton": 0.12779144942760468,
+      "abs_error": 2.9802322387695312e-08,
+      "passed": true
+    },
+    {
+      "model": "S5_KR",
+      "case": 4,
+      "input": {
+        "I5_age_years": 65,
+        "I5_female": 1,
+        "I5_bmi_kg_m2": 29,
+        "I5_waist_cm": 98,
+        "I5_current_smoker": 0
+      },
+      "batch": 0.5655505657196045,
+      "singleton": 0.5655506253242493,
+      "abs_error": 5.960464477539063e-08,
+      "passed": true
+    },
+    {
+      "model": "S5_KR",
+      "case": 5,
+      "input": {
+        "I5_age_years": 20,
+        "I5_female": 0,
+        "I5_bmi_kg_m2": 19,
+        "I5_waist_cm": 69,
+        "I5_current_smoker": 0
+      },
+      "batch": 0.003268999746069312,
+      "singleton": 0.00326899834908545,
+      "abs_error": 1.3969838619232178e-09,
+      "passed": true
+    },
+    {
+      "model": "S7_KR",
+      "case": 0,
+      "input": {
+        "I5_age_years": 30,
+        "I5_female": 0,
+        "I5_bmi_kg_m2": 22,
+        "I5_waist_cm": 77,
+        "I5_current_smoker": 0,
+        "I7_education_3level": 3,
+        "I7_hypertension_history": 0
+      },
+      "batch": 0.01322962436825037,
+      "singleton": 0.013229604810476303,
+      "abs_error": 1.955777406692505e-08,
+      "passed": true
+    },
+    {
+      "model": "S7_KR",
+      "case": 1,
+      "input": {
+        "I5_age_years": 55,
+        "I5_female": 1,
+        "I5_bmi_kg_m2": 27,
+        "I5_waist_cm": 91,
+        "I5_current_smoker": 0,
+        "I7_education_3level": 2,
+        "I7_hypertension_history": 1
+      },
+      "batch": 0.4416901767253876,
+      "singleton": 0.44169020652770996,
+      "abs_error": 2.9802322387695312e-08,
+      "passed": true
+    },
+    {
+      "model": "S7_KR",
+      "case": 2,
+      "input": {
+        "I5_age_years": 75,
+        "I5_female": 0,
+        "I5_bmi_kg_m2": 31,
+        "I5_waist_cm": 106,
+        "I5_current_smoker": 1,
+        "I7_education_3level": 1,
+        "I7_hypertension_history": 1
+      },
+      "batch": 0.5936115980148315,
+      "singleton": 0.5936116576194763,
+      "abs_error": 5.960464477539063e-08,
+      "passed": true
+    },
+    {
+      "model": "S7_KR",
+      "case": 3,
+      "input": {
+        "I5_age_years": 40,
+        "I5_female": 1,
+        "I5_bmi_kg_m2": 24,
+        "I5_waist_cm": 82,
+        "I5_current_smoker": 1,
+        "I7_education_3level": 3,
+        "I7_hypertension_history": 0
+      },
+      "batch": 0.05278619006276131,
+      "singleton": 0.05278623849153519,
+      "abs_error": 4.842877388000488e-08,
+      "passed": true
+    },
+    {
+      "model": "S7_KR",
+      "case": 4,
+      "input": {
+        "I5_age_years": 65,
+        "I5_female": 1,
+        "I5_bmi_kg_m2": 29,
+        "I5_waist_cm": 98,
+        "I5_current_smoker": 0,
+        "I7_education_3level": 1,
+        "I7_hypertension_history": 0
+      },
+      "batch": 0.49449411034584045,
+      "singleton": 0.49449416995048523,
+      "abs_error": 5.960464477539063e-08,
+      "passed": true
+    },
+    {
+      "model": "S7_KR",
+      "case": 5,
+      "input": {
+        "I5_age_years": 20,
+        "I5_female": 0,
+        "I5_bmi_kg_m2": 19,
+        "I5_waist_cm": 69,
+        "I5_current_smoker": 0,
+        "I7_education_3level": 2,
+        "I7_hypertension_history": 0
+      },
+      "batch": 0.008440476842224598,
+      "singleton": 0.008440476842224598,
+      "abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "model": "S10_KR",
+      "case": 0,
+      "input": {
+        "I5_age_years": 30,
+        "I5_female": 0,
+        "I5_bmi_kg_m2": 22,
+        "I5_waist_cm": 77,
+        "I5_current_smoker": 0,
+        "I7_education_3level": 3,
+        "I7_hypertension_history": 0,
+        "I10_sbp_mmHg": 110,
+        "I10_dbp_mmHg": 70,
+        "I10_sedentary_min_day": 240
+      },
+      "batch": 0.017668141052126884,
+      "singleton": 0.017668157815933228,
+      "abs_error": 1.6763806343078613e-08,
+      "passed": true
+    },
+    {
+      "model": "S10_KR",
+      "case": 1,
+      "input": {
+        "I5_age_years": 55,
+        "I5_female": 1,
+        "I5_bmi_kg_m2": 27,
+        "I5_waist_cm": 91,
+        "I5_current_smoker": 0,
+        "I7_education_3level": 2,
+        "I7_hypertension_history": 1,
+        "I10_sbp_mmHg": 135,
+        "I10_dbp_mmHg": 82,
+        "I10_sedentary_min_day": 480
+      },
+      "batch": 0.4823898375034332,
+      "singleton": 0.4823898375034332,
+      "abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "model": "S10_KR",
+      "case": 2,
+      "input": {
+        "I5_age_years": 75,
+        "I5_female": 0,
+        "I5_bmi_kg_m2": 31,
+        "I5_waist_cm": 106,
+        "I5_current_smoker": 1,
+        "I7_education_3level": 1,
+        "I7_hypertension_history": 1,
+        "I10_sbp_mmHg": 150,
+        "I10_dbp_mmHg": 90,
+        "I10_sedentary_min_day": 660
+      },
+      "batch": 0.6039049625396729,
+      "singleton": 0.6039049625396729,
+      "abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "model": "S10_KR",
+      "case": 3,
+      "input": {
+        "I5_age_years": 40,
+        "I5_female": 1,
+        "I5_bmi_kg_m2": 24,
+        "I5_waist_cm": 82,
+        "I5_current_smoker": 1,
+        "I7_education_3level": 3,
+        "I7_hypertension_history": 0,
+        "I10_sbp_mmHg": 118,
+        "I10_dbp_mmHg": 78,
+        "I10_sedentary_min_day": 360
+      },
+      "batch": 0.11326068639755249,
+      "singleton": 0.11326068639755249,
+      "abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "model": "S10_KR",
+      "case": 4,
+      "input": {
+        "I5_age_years": 65,
+        "I5_female": 1,
+        "I5_bmi_kg_m2": 29,
+        "I5_waist_cm": 98,
+        "I5_current_smoker": 0,
+        "I7_education_3level": 1,
+        "I7_hypertension_history": 0,
+        "I10_sbp_mmHg": 142,
+        "I10_dbp_mmHg": 85,
+        "I10_sedentary_min_day": 720
+      },
+      "batch": 0.5575560331344604,
+      "singleton": 0.5575560331344604,
+      "abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "model": "S10_KR",
+      "case": 5,
+      "input": {
+        "I5_age_years": 20,
+        "I5_female": 0,
+        "I5_bmi_kg_m2": 19,
+        "I5_waist_cm": 69,
+        "I5_current_smoker": 0,
+        "I7_education_3level": 2,
+        "I7_hypertension_history": 0,
+        "I10_sbp_mmHg": 105,
+        "I10_dbp_mmHg": 65,
+        "I10_sedentary_min_day": 180
+      },
+      "batch": 0.004881654400378466,
+      "singleton": 0.004881647415459156,
+      "abs_error": 6.984919309616089e-09,
+      "passed": true
+    }
+  ],
+  "thresholds": {
+    "P60": 0.2659257650375366,
+    "P80": 0.40471315383911133
+  }
+}

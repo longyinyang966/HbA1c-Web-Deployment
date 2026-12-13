@@ -1,0 +1,89 @@
+{
+  "status": "APPROVED_FIXED_REFERENCE_ONLY",
+  "reference_run": "Stage41F_Reference_20261204T161530_204439Z",
+  "primary_evaluation": "Stage41F_FixedThreshold_Evaluation_20261204T161936_578297Z",
+  "r_audit_run": "Stage41F_R_Survey_Audit_20261204T163045_388735Z",
+  "reference_manifest_sha256": "0a3c434a24b16f4e1f7eab256cacab1f6aed329fcc54c460f86041630c36ca42",
+  "thresholds": {
+    "US": {
+      "model_id": "S5_US",
+      "n": 8202,
+      "period_counts": {
+        "2013_2014": 4260,
+        "2011_2012": 3942
+      },
+      "P60": 0.2654681600661129,
+      "P80": 0.41030365443773986,
+      "P60_cdf": {
+        "weight_fraction_strictly_below": 0.5999617614525998,
+        "weight_fraction_at_cutoff": 0.00040438821696544896,
+        "weight_fraction_at_or_below": 0.6003661496695654
+      },
+      "P80_cdf": {
+        "weight_fraction_strictly_below": 0.7998489031070564,
+        "weight_fraction_at_cutoff": 0.00044022029683149445,
+        "weight_fraction_at_or_below": 0.8002891234038879
+      },
+      "weight_sum": 180493863.7856905,
+      "bands": {
+        "low": {
+          "n": 4735,
+          "weighted_fraction": 0.5999617614525999
+        },
+        "middle": {
+          "n": 1594,
+          "weighted_fraction": 0.1998871416544566
+        },
+        "high": {
+          "n": 1873,
+          "weighted_fraction": 0.20015109689294358
+        }
+      },
+      "score_fingerprint_sha256": "d73ce262580b0efb5447e00b98f69429da36fbd8eaf44777e0bd9e794f056c99",
+      "independent_quantile_check": "PASS",
+      "development_outcome_values_read": false
+    },
+    "KR": {
+      "model_id": "S5_KR",
+      "n": 8243,
+      "period_counts": {
+        "2023": 4369,
+        "2022": 3874
+      },
+      "P60": 0.2659257650375366,
+      "P80": 0.40471315383911133,
+      "P60_cdf": {
+        "weight_fraction_strictly_below": 0.5999651253869254,
+        "weight_fraction_at_cutoff": 0.00012034163704737985,
+        "weight_fraction_at_or_below": 0.6000854670239727
+      },
+      "P80_cdf": {
+        "weight_fraction_strictly_below": 0.7999741309733114,
+        "weight_fraction_at_cutoff": 0.00012405978054322607,
+        "weight_fraction_at_or_below": 0.8000981907538546
+      },
+      "weight_sum": 33199516.87258717,
+      "bands": {
+        "low": {
+          "n": 4208,
+          "weighted_fraction": 0.5999651253869254
+        },
+        "middle": {
+          "n": 1902,
+          "weighted_fraction": 0.20000900558638607
+        },
+        "high": {
+          "n": 2133,
+          "weighted_fraction": 0.2000258690266886
+        }
+      },
+      "score_fingerprint_sha256": "276d60a4263dfea411b8f60047858ff2b815a3c57c8debb021a2e859b8f701eb",
+      "independent_quantile_check": "PASS",
+      "development_outcome_values_read": false
+    }
+  },
+  "boundary_rule": "p < P60 low; P60 <= p < P80 middle; p >= P80 high; use native M0 full precision",
+  "clinical_cutoff": false,
+  "public_release_approved": false,
+  "stage41_scientific_freeze": false
+}

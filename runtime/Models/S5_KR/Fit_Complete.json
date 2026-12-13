@@ -1,0 +1,47 @@
+{
+  "backend": "AutoGluon",
+  "backend_internal_weight_consumption_verified": false,
+  "backend_versions": {
+    "autogluon.tabular": "1.6.3",
+    "joblib": "1.6.0",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "pytabkit": "1.8.0",
+    "scikit-learn": "1.6.1"
+  },
+  "calibration": "NONE_PREDICT_PROBA",
+  "development_pool_n": 8243,
+  "development_probability_sanity_ONLY_NOT_PERFORMANCE": {
+    "probability_max": 0.6966024041175842,
+    "probability_mean": 0.25583410511122334,
+    "probability_min": 0.0020527744200080633,
+    "probability_rounded_8dp_sha256": "2ee66da6bfb67360284e8264b4a8693f16ea1f45d9a4951fb1551e935b0bfa1b",
+    "row_count": 8243
+  },
+  "event_n": 2058,
+  "external_evaluation_done": false,
+  "holdout_KR2024_accessed": false,
+  "information_set": "I5",
+  "internal_split": "GROUPED_PSU_EXPLICIT_TUNING_DATA",
+  "internal_validation_evidence": {
+    "overlap_psu_count": 0,
+    "policy": "EXPLICIT_PSU_GROUP_DISJOINT_HOLDOUT",
+    "train_group_sha256": "6a792c4b8ab392889912b6578077992d0e57ee7f975cdb3cc52c062b5a71f6a6",
+    "train_n": 6597,
+    "train_psu_n": 301,
+    "validation_group_sha256": "10d3286b6e99885051d3bd360233b7427aea153b57970f8fd7b32263bc1c0542",
+    "validation_n": 1646,
+    "validation_psu_n": 76
+  },
+  "method_id": "M29",
+  "model_directory": "Models/S5_KR",
+  "model_source_sha256": "cab9cd8a46f1a081e8b795fdea670b1b30abd1636afdc2987802a2b3f15489a2",
+  "parameters": {
+    "time_limit": 120
+  },
+  "role": "CHAMPION",
+  "task_id": "S5_KR",
+  "training_weight_argument_submitted": true,
+  "weight_interpretation": "M29_MIXED_SUPPORT_NEURALNETTORCH_IGNORES_TRAIN_WEIGHT",
+  "weight_policy": "WEIGHT_API_FORWARDED_BACKEND_UNVERIFIED"
+}

@@ -1,31 +1,69 @@
-import platform
+import os, sys, json, time, math, threading, hashlib, re
 from pathlib import Path
+sys.dont_write_bytecode=True
+for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):
+    os.environ[k]='1'
 import streamlit as st
+from streamlit.components.v1 import declare_component
+st.set_page_config(page_title='HbA1c Research Web Application',layout='wide')
+ROOT=Path(__file__).resolve().parent
+RUNTIME=ROOT/'runtime'
+sys.path.insert(0,str(RUNTIME))
 
-st.set_page_config(
-    page_title="HbA1c Runtime Verification",
-    layout="wide"
-)
+def sha(p):
+    with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+@st.cache_resource(show_spinner=False)
+def load_frozen():
+    import run_private as rp
+    from kr_engine import METHODS, TOL, band
+    manifest=json.loads((ROOT/'Deployment_Manifest.json').read_text())
+    for n,h in manifest['files_sha256'].items():
+        p=ROOT/n
+        if not p.is_file() or p.is_symlink() or sha(p)!=h:raise RuntimeError('Deployment file integrity failed')
+    engine=rp.load()
+    thresholds=rp.read(RUNTIME/'web/Approved_Reference_Thresholds.json')['thresholds']['KR']
+    rows=rp.read(RUNTIME/'evidence/Synthetic_Model_Comparison.json')['rows']
+    if len(rows)!=18 or any(sum(r['model']==m for r in rows)!=6 for m in METHODS):raise RuntimeError('Synthetic reference inventory mismatch')
+    for r in rows:
+        p=float(engine.predict(r['model'],r['input']))
+        if not math.isfinite(p) or not 0<=p<=1 or abs(p-r['singleton'])>TOL:raise RuntimeError('Frozen model reference mismatch')
+    return engine,thresholds,threading.Lock()
 
-st.title("HbA1c Research Web Application")
-st.info("Deployment environment test only. No clinical models or participant data.")
+st.caption('Private research preview · hypothetical profiles only · not for clinical use. Korean inputs are transmitted to the hosted service; do not enter personal or identifiable information.')
+try:
+    with st.spinner('Loading and checking the frozen research models…'):
+        engine,thresholds,lock=load_frozen()
+except Exception:
+    st.error('Frozen model initialization or integrity check failed. No substitute predictions are provided.')
+    st.stop()
+from kr_web import context_check
+from kr_engine import band
+st.caption('Frozen Korean models: 18/18 synthetic reference checks passed at initialization. Cloud browser and concurrency validation pending.')
+component=declare_component('hba1c_research',path=str(ROOT/'frontend'))
+if 'hba1c_reply' not in st.session_state:st.session_state.hba1c_reply=None
+if 'hba1c_last' not in st.session_state:st.session_state.hba1c_last=0.0
 
-st.json({
-    "python": platform.python_version(),
-    "system": platform.system(),
-    "architecture": platform.machine(),
-    "libc": platform.libc_ver(),
-    "streamlit": st.__version__
-})
+def process(event):
+    if not isinstance(event,dict) or set(event)!={'id','body'}:return 400,{'error':'Invalid research request'}
+    try:
+        if len(json.dumps(event['body'],allow_nan=False).encode())>8192:raise ValueError()
+        mid,x=context_check(event['body'])
+    except (ValueError,TypeError,KeyError,OverflowError,RuntimeError):return 400,{'error':'Invalid or ineligible hypothetical profile'}
+    now=time.monotonic()
+    if now-st.session_state.hba1c_last<0.4:return 429,{'error':'Please reduce request frequency'}
+    st.session_state.hba1c_last=now
+    if not lock.acquire(timeout=2):return 429,{'error':'Research service busy; retry'}
+    try:
+        p=float(engine.predict(mid,x))
+        if not math.isfinite(p) or not 0<=p<=1:raise ValueError()
+        return 200,{'model':mid,'probability':p,'band':band(mid,p,thresholds),'probability_scale':'native_M0','clinical_use':False}
+    except Exception:return 503,{'error':'Frozen inference unavailable; no substitute prediction.'}
+    finally:lock.release()
 
-for filename in [
-    "/sys/fs/cgroup/memory.max",
-    "/sys/fs/cgroup/memory/memory.limit_in_bytes"
-]:
-    path = Path(filename)
-    if path.exists():
-        st.write("Memory limit:", path.read_text().strip())
-        break
-
-if st.button("Test Python Backend"):
-    st.success("PASS: Python backend is running.")
+event=component(ready=True,reply=st.session_state.hba1c_reply,key='hba1c_fixed',default=None)
+if isinstance(event,dict) and isinstance(event.get('id'),str) and re.fullmatch(r'[A-Za-z0-9.-]{1,100}',event['id']):
+    old=st.session_state.hba1c_reply
+    if old is None or old['id']!=event['id']:
+        status,body=process(event)
+        st.session_state.hba1c_reply={'id':event['id'],'status':status,'body':body}
+        st.rerun()
