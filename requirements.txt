@@ -14,5 +14,7 @@ scipy==1.16.3
 skorch==1.4.0
 streamlit==1.55.0
 tabulate==0.10.0
-torch==2.15.0
+# CPU inference wheels, Python 3.12, official PyTorch distribution.
+torch @ https://download.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; platform_machine == "x86_64" and sys_platform == "linux"
+torch @ https://download.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl ; platform_machine == "aarch64" and sys_platform == "linux"
 xgboost==2.1.4
