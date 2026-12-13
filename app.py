@@ -1,4 +1,4 @@
-import os, sys, json, time, math, threading, hashlib, re
+import os, sys, json, time, math, threading, hashlib, re, traceback, platform
 from pathlib import Path
 sys.dont_write_bytecode=True
 for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):
@@ -14,26 +14,37 @@ def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 @st.cache_resource(show_spinner=False)
 def load_frozen():
-    import run_private as rp
-    from kr_engine import METHODS, TOL, band
+    print("HBA1C_INIT stage=deployment_integrity python="+platform.python_version()+" system="+platform.system()+" arch="+platform.machine(), flush=True)
     manifest=json.loads((ROOT/'Deployment_Manifest.json').read_text())
     for n,h in manifest['files_sha256'].items():
         p=ROOT/n
-        if not p.is_file() or p.is_symlink() or sha(p)!=h:raise RuntimeError('Deployment file integrity failed')
+        if not p.is_file() or p.is_symlink():raise RuntimeError('Deployment file missing or symlink: '+n)
+        with p.open('rb') as f: prefix=f.read(80)
+        if prefix.startswith(b'version https://git-lfs.github.com/spec/v1'):raise RuntimeError('Unresolved Git LFS pointer: '+n)
+        if sha(p)!=h:raise RuntimeError('Deployment SHA-256 mismatch: '+n)
+    print('HBA1C_INIT stage=deployment_integrity PASS',flush=True)
+    import run_private as rp
+    from kr_engine import METHODS, TOL, band
+    print('HBA1C_INIT stage=runtime_integrity_and_versions',flush=True)
+    print('HBA1C_INIT stage=model_loading (includes runtime integrity and version verification)',flush=True)
     engine=rp.load()
+    print('HBA1C_INIT stage=synthetic_reference_checks',flush=True)
     thresholds=rp.read(RUNTIME/'web/Approved_Reference_Thresholds.json')['thresholds']['KR']
     rows=rp.read(RUNTIME/'evidence/Synthetic_Model_Comparison.json')['rows']
     if len(rows)!=18 or any(sum(r['model']==m for r in rows)!=6 for m in METHODS):raise RuntimeError('Synthetic reference inventory mismatch')
     for r in rows:
         p=float(engine.predict(r['model'],r['input']))
         if not math.isfinite(p) or not 0<=p<=1 or abs(p-r['singleton'])>TOL:raise RuntimeError('Frozen model reference mismatch')
+    print('HBA1C_INIT PASS 18/18 synthetic reference checks',flush=True)
     return engine,thresholds,threading.Lock()
 
 st.caption('Private research preview · hypothetical profiles only · not for clinical use. Korean inputs are transmitted to the hosted service; do not enter personal or identifiable information.')
 try:
     with st.spinner('Loading and checking the frozen research models…'):
         engine,thresholds,lock=load_frozen()
-except Exception:
+except Exception as exc:
+    print('HBA1C_INIT FAILED '+type(exc).__name__,file=sys.stderr,flush=True)
+    traceback.print_exc(file=sys.stderr)
     st.error('Frozen model initialization or integrity check failed. No substitute predictions are provided.')
     st.stop()
 from kr_web import context_check
